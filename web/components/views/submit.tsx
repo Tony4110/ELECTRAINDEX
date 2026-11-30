@@ -4,7 +4,7 @@ import { db, getThemes } from "@/lib/db";
 import { SetupNotice } from "@/components/ui";
 import { dict, isLang, lhref, themeName, type Lang } from "@/lib/i18n";
 
-export type SubmitSP = Promise<{ ok?: string; error?: string }>;
+export type SubmitSP = Promise<{ ok?: string; error?: string; code?: string }>;
 const EXPRESS_URL = process.env.NEXT_PUBLIC_STRIPE_EXPRESS_URL ?? "";
 const XT = {
   en: { title: "How fast should we review it?", std: "Standard review", stdPrice: "Free", stdNote: "within 30 to 60 days", exp: "Express review", expPrice: "$19.99", expNote: "within 48 hours", rule: "Same criteria for everyone. Express buys a faster review, never a listing or a better rank: if your product cannot be listed, you are refunded in full.", okExp: "Payment received: we will review your request within 48 hours and email you the result." },
@@ -30,7 +30,10 @@ async function submit(form: FormData) {
   const token = express ? crypto.randomUUID() : null;
   const payload: Record<string, unknown> = token ? { ...row, express_token: token } : row;
   const { error } = await c.from("submissions").insert(payload);
-  if (error) redirect(`${back}?error=invalid`);
+  if (error) {
+    console.error("submit_insert", error.code, error.message, error.details);
+    redirect(`${back}?${new URLSearchParams({ error: "invalid", code: `${error.code ?? ""} ${error.message ?? ""}`.trim().slice(0, 160) })}`);
+  }
   if (token) redirect(`${EXPRESS_URL}?${new URLSearchParams({ client_reference_id: token, prefilled_email: row.contact_email })}`);
   redirect(`${back}?ok=1`);
 }
@@ -56,7 +59,7 @@ export async function SubmitView({ searchParams, lang = "en" }: { searchParams: 
       <h1>{t.h1}</h1>
       <p className="lede">{t.lede}</p>
       <p className="small muted" style={{ maxWidth: 860 }}>{t.mcpNote1} <a href="https://registry.modelcontextprotocol.io" rel="noopener">{t.mcpNote2}</a>{t.mcpNote3}</p>
-      {sp.error ? <p className="form-error" role="alert">{sp.error === "setup" ? t.errSetup : t.errInvalid}</p> : null}
+      {sp.error ? <p className="form-error" role="alert">{sp.error === "setup" ? t.errSetup : t.errInvalid}{sp.code ? <span className="small" style={{ display: "block", marginTop: 4, opacity: .8 }}>Technical detail: {sp.code.slice(0, 160)}</span> : null}</p> : null}
       <form action={submit} className="form card">
         <input type="hidden" name="lang" value={lang} />
         <div className="card-body form-grid">
