@@ -35,6 +35,7 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
       <div className="grid cols-3 pricing-grid" style={{ marginTop: 28 }}>
         <div className="card price-card">
           <div className="card-body">
+            <p className="price-for">{T("For everyone", "Pour tous")}</p>
             <p className="price-name">{T("Free", "Gratuit")}</p>
             <p className="price-amount">{T("$0", "0 $")}</p>
             <ul className="price-list">
@@ -60,26 +61,9 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
           </div>
         </div>
 
-        <div className="card price-card featured" id="developer-pack">
+        <div className="card price-card featured" id="monitoring">
           <div className="card-body">
-            <p className="price-name">{T("Developer pack", "Pack développeur")}</p>
-            <p className="price-amount">{T("$5.99", "5,99 $")} <span className="small muted">{T("one-off", "une seule fois")}</span></p>
-            <ul className="price-list">
-              <li>{T(<><b>600 calls</b> to the paid tools of the MCP server, valid <b>6 months</b></>, <><b>600 appels</b> aux outils payants du serveur MCP, valables <b>6 mois</b></>)}</li>
-              <li>{T("Availability history of any MCP server: every live check, outages, answer rate, versions", "L'historique de disponibilité de n'importe quel serveur MCP : chaque vérification, les pannes, le taux de réponse, les versions")}</li>
-              <li>{T(<>Paid by card. Your key arrives <b>by email within a minute</b></>, <>Paiement par carte. Votre clé arrive <b>par e-mail en moins d&apos;une minute</b></>)}</li>
-              <li>{x402On ? T("Or pay per call ($0.01) with x402, no account", "Ou payez à l'appel (0,01 $) avec x402, sans compte") : T("Pay per call ($0.01) with x402: coming soon", "Paiement à l'appel (0,01 $) avec x402 : bientôt")}</li>
-            </ul>
-            <div className="price-foot">
-            {packOn ? <a href={PACK_URL} className="btn primary" rel="noopener">{T("Buy a developer pack", "Acheter un pack développeur")}</a> : <p className="small muted">{T("Coming soon.", "Bientôt disponible.")}</p>}
-            <p className="small muted" style={{ marginBottom: 0 }}>{T(<>For people who <b>choose</b> MCP servers. Then follow the <Link href="/mcp-server#setup">setup</Link> for your tool.</>,
-              <>Pour ceux qui <b>choisissent</b> des serveurs MCP. Suivez ensuite la <Link href="/mcp-server#setup">configuration</Link> pour votre outil.</>)}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="card price-card" id="monitoring">
-          <div className="card-body">
+            <p className="price-for">{T("For publishers", "Pour les éditeurs")}</p>
             <p className="price-name">Monitoring Pro</p>
             {lifetimeOn ? (
               <>
@@ -101,6 +85,25 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
               : T(" Cancel anytime.", " Résiliable à tout moment.")}</p>
             <p className="small" style={{ marginBottom: 0 }}>{T(<><b>Free alternative:</b> <Link href="/verified">Electra Verified</Link>, a test every 12 hours and outage emails while our badge is on your site or README.</>,
               <><b>Alternative gratuite :</b> <Link href="/verified">Electra Verified</Link>, un test toutes les 12 heures et des alertes e-mail tant que notre badge est sur votre site ou votre README.</>)}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="card price-card" id="developer-pack">
+          <div className="card-body">
+            <p className="price-for">{T("For developers", "Pour les développeurs")}</p>
+            <p className="price-name">{T("Developer pack", "Pack développeur")}</p>
+            <p className="price-amount">{T("$5.99", "5,99 $")} <span className="small muted">{T("one-off", "une seule fois")}</span></p>
+            <ul className="price-list">
+              <li>{T(<><b>600 calls</b> to the paid tools of the MCP server, valid <b>6 months</b></>, <><b>600 appels</b> aux outils payants du serveur MCP, valables <b>6 mois</b></>)}</li>
+              <li>{T("Availability history of any MCP server: every live check, outages, answer rate, versions", "L'historique de disponibilité de n'importe quel serveur MCP : chaque vérification, les pannes, le taux de réponse, les versions")}</li>
+              <li>{T(<>Paid by card. Your key arrives <b>by email within a minute</b></>, <>Paiement par carte. Votre clé arrive <b>par e-mail en moins d&apos;une minute</b></>)}</li>
+              <li>{x402On ? T("Or pay per call ($0.01) with x402, no account", "Ou payez à l'appel (0,01 $) avec x402, sans compte") : T("Pay per call ($0.01) with x402: coming soon", "Paiement à l'appel (0,01 $) avec x402 : bientôt")}</li>
+            </ul>
+            <div className="price-foot">
+            {packOn ? <a href={PACK_URL} className="btn primary" rel="noopener">{T("Buy a developer pack", "Acheter un pack développeur")}</a> : <p className="small muted">{T("Coming soon.", "Bientôt disponible.")}</p>}
+            <p className="small muted" style={{ marginBottom: 0 }}>{T(<>For people who <b>choose</b> MCP servers. Then follow the <Link href="/mcp-server#setup">setup</Link> for your tool.</>,
+              <>Pour ceux qui <b>choisissent</b> des serveurs MCP. Suivez ensuite la <Link href="/mcp-server#setup">configuration</Link> pour votre outil.</>)}</p>
             </div>
           </div>
         </div>
