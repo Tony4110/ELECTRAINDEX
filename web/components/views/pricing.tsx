@@ -90,6 +90,17 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
 
       <div className="card" style={{ marginTop: 24 }}>
         <div className="card-body" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
+          <div>
+            <b>{T("Not listed yet?", "Pas encore listé ?")}</b>{" "}
+            <span className="muted">{T("Standard review: free, within 30 to 60 days. Express review: $19.99, within 48 hours. The same criteria for everyone, and the badge and Electra Verified come with every listing.",
+              "Examen standard : gratuit, sous 30 à 60 jours. Examen express : 19,99 $, sous 48 heures. Les mêmes critères pour tous, et le badge et Electra Verified viennent avec chaque listing.")}</span>
+          </div>
+          <Link href={L("/submit")} className="btn dark">{T("List your product", "Lister votre produit")}</Link>
+        </div>
+      </div>
+
+      <div className="card" style={{ marginTop: 24 }}>
+        <div className="card-body" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
           <span>
             <span className="offer-tag" style={{ marginRight: 10 }}>{T("Launch offer", "Offre de lancement")}</span>
             <b>Launch Spotlight · {T("$14.99", "14,99 $")}</b> <span className="offer-instead">{T("instead of", "au lieu de")} <span className="offer-strike">{T("$69.99", "69,99 $")}</span></span>
