@@ -55,7 +55,7 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
                 <>Join from your tool or agent page: tick <i>&quot;I built it&quot;</i> in the <b>Follow</b> box. Not listed yet? <Link href={L("/submit")}>List your agent</Link>.</>,
                 <>Inscrivez-vous depuis la fiche de votre outil ou de votre agent : cochez <i>« J&apos;ai créé… »</i> dans le bloc <b>Suivre</b>. Pas encore listé ? <Link href={L("/submit")}>Lister votre agent</Link>.</>)}</p>
             </div>
-            <Link href="/mcp-server" className="btn">{T("Connect the MCP server", "Connecter le serveur MCP")}</Link>
+            <div className="price-foot"><Link href="/mcp-server" className="btn">{T("Connect the MCP server", "Connecter le serveur MCP")}</Link></div>
           </div>
         </div>
 
@@ -69,9 +69,11 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
               <li>{T(<>Paid by card. Your key arrives <b>by email within a minute</b></>, <>Paiement par carte. Votre clé arrive <b>par e-mail en moins d&apos;une minute</b></>)}</li>
               <li>{x402On ? T("Or pay per call ($0.01) with x402, no account", "Ou payez à l'appel (0,01 $) avec x402, sans compte") : T("Pay per call ($0.01) with x402: coming soon", "Paiement à l'appel (0,01 $) avec x402 : bientôt")}</li>
             </ul>
+            <div className="price-foot">
             {packOn ? <a href={PACK_URL} className="btn primary" rel="noopener">{T("Buy a developer pack", "Acheter un pack développeur")}</a> : <p className="small muted">{T("Coming soon.", "Bientôt disponible.")}</p>}
             <p className="small muted" style={{ marginBottom: 0 }}>{T(<>For people who <b>choose</b> MCP servers. Then follow the <Link href="/mcp-server#setup">setup</Link> for your tool.</>,
               <>Pour ceux qui <b>choisissent</b> des serveurs MCP. Suivez ensuite la <Link href="/mcp-server#setup">configuration</Link> pour votre outil.</>)}</p>
+            </div>
           </div>
         </div>
 
@@ -91,12 +93,14 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
               <li>{T("Private 90-day report: answer rate, outages, every check", "Un rapport privé sur 90 jours : taux de réponse, pannes, chaque vérification")}</li>
               <li>{T("Status badge for your README or website, with your answer rate", "Un badge de statut pour votre README ou votre site, avec votre taux de réponse")}</li>
             </ul>
+            <div className="price-foot">
             {lifetimeOn ? <a href={(process.env.NEXT_PUBLIC_STRIPE_MONITOR_ANNUAL_URL || process.env.NEXT_PUBLIC_STRIPE_MONITOR_LIFETIME_URL)} className="btn primary" rel="noopener">{T("Get it for $29.99 a year", "En profiter pour 29,99 $ par an")}</a> : <Link href={`${L("/monitor")}#start`} className="btn primary">{T("Monitor my server", "Surveiller mon serveur")}</Link>}
             <p className="small muted" style={{ marginBottom: 0 }}>{T(<>For people who <b>publish</b> a hosted MCP server.</>, <>Pour ceux qui <b>publient</b> un serveur MCP hébergé.</>)}{lifetimeOn
               ? T(<> Pay by card, enter your server address at checkout, cancel anytime. <Link href={L("/monitor")}>Details</Link></>, <> Paiement par carte, vous indiquez l&apos;adresse de votre serveur au paiement, résiliable à tout moment. <Link href={L("/monitor")}>Détails</Link></>)
               : T(" Cancel anytime.", " Résiliable à tout moment.")}</p>
             <p className="small" style={{ marginBottom: 0 }}>{T(<><b>Free alternative:</b> <Link href="/verified">Electra Verified</Link>, a test every 12 hours and outage emails while our badge is on your site or README.</>,
               <><b>Alternative gratuite :</b> <Link href="/verified">Electra Verified</Link>, un test toutes les 12 heures et des alertes e-mail tant que notre badge est sur votre site ou votre README.</>)}</p>
+            </div>
           </div>
         </div>
       </div>
