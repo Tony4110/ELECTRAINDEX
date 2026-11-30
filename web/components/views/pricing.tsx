@@ -3,16 +3,15 @@ import type { ReactNode } from "react";
 import { x402Config } from "@/lib/mcp/x402";
 import { lhref, type Lang } from "@/lib/i18n";
 
-const PACK_URL = process.env.NEXT_PUBLIC_STRIPE_PACK_URL ?? "";
 
 export const PRICING_META = {
   en: {
     title: "Pricing — Electra Index for developers, publishers and sponsors",
-    description: "Free index, alerts and MCP server. Developer pack: $5.99 for 600 calls to the paid tools. Free Publisher Program and Monitoring Pro (founding offer: $29.99 a year). Sponsored placements that never change a ranking.",
+    description: "Free index, alerts and MCP server. Electra Verified, free while our badge is shown, and Monitoring Pro (founding offer: $29.99 a year). Sponsored placements that never change a ranking.",
   },
   fr: {
     title: "Tarifs — Electra Index pour les développeurs, les éditeurs et les sponsors",
-    description: "Index, alertes et serveur MCP gratuits. Pack développeur : 5,99 $ pour 600 appels aux outils payants. Publisher Program gratuit et Monitoring Pro (offre fondateur : 29,99 $ par an). Des emplacements sponsorisés qui ne changent jamais un classement.",
+    description: "Index, alertes et serveur MCP gratuits. Electra Verified, gratuit tant que notre badge est affiché, et Monitoring Pro (offre fondateur : 29,99 $ par an). Des emplacements sponsorisés qui ne changent jamais un classement.",
   },
 };
 
@@ -21,7 +20,6 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
   const fr = lang === "fr";
   const T = (en: ReactNode, frText: ReactNode) => (fr ? frText : en);
   const L = (p: string) => lhref(lang, p);
-  const packOn = !!(process.env.MCP_API_SECRET ?? "") && !!PACK_URL;
   const x402On = !!x402Config();
   const spotlightUrl = (process.env.NEXT_PUBLIC_STRIPE_SPOTLIGHT_URL ?? "") && (process.env.MCP_API_SECRET ?? "") ? process.env.NEXT_PUBLIC_STRIPE_SPOTLIGHT_URL : "";
   const lifetimeOn = !!((process.env.NEXT_PUBLIC_STRIPE_MONITOR_ANNUAL_URL || process.env.NEXT_PUBLIC_STRIPE_MONITOR_LIFETIME_URL) ?? "") && !!(process.env.MCP_API_SECRET ?? "");
@@ -32,7 +30,7 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
       <p className="lede">{T("The index is free for everyone. You only pay for extra data or extra visibility, and neither ever changes a score or a rank.",
         "L'index est gratuit pour tout le monde. Vous ne payez que pour des données en plus ou de la visibilité en plus, et ni l'un ni l'autre ne change jamais un score ou un classement.")}</p>
 
-      <div className="grid cols-3 pricing-grid" style={{ marginTop: 28 }}>
+      <div className="grid cols-2 pricing-grid" style={{ marginTop: 28 }}>
         <div className="card price-card">
           <div className="card-body">
             <p className="price-for">{T("For everyone", "Pour tous")}</p>
@@ -88,25 +86,6 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
             </div>
           </div>
         </div>
-
-        <div className="card price-card" id="developer-pack">
-          <div className="card-body">
-            <p className="price-for">{T("For developers", "Pour les développeurs")}</p>
-            <p className="price-name">{T("Developer pack", "Pack développeur")}</p>
-            <p className="price-amount">{T("$5.99", "5,99 $")} <span className="small muted">{T("one-off", "une seule fois")}</span></p>
-            <ul className="price-list">
-              <li>{T(<><b>600 calls</b> to the paid tools of the MCP server, valid <b>6 months</b></>, <><b>600 appels</b> aux outils payants du serveur MCP, valables <b>6 mois</b></>)}</li>
-              <li>{T("Availability history of any MCP server: every live check, outages, answer rate, versions", "L'historique de disponibilité de n'importe quel serveur MCP : chaque vérification, les pannes, le taux de réponse, les versions")}</li>
-              <li>{T(<>Paid by card. Your key arrives <b>by email within a minute</b></>, <>Paiement par carte. Votre clé arrive <b>par e-mail en moins d&apos;une minute</b></>)}</li>
-              <li>{x402On ? T("Or pay per call ($0.01) with x402, no account", "Ou payez à l'appel (0,01 $) avec x402, sans compte") : T("Pay per call ($0.01) with x402: coming soon", "Paiement à l'appel (0,01 $) avec x402 : bientôt")}</li>
-            </ul>
-            <div className="price-foot">
-            {packOn ? <a href={PACK_URL} className="btn primary" rel="noopener">{T("Buy a developer pack", "Acheter un pack développeur")}</a> : <p className="small muted">{T("Coming soon.", "Bientôt disponible.")}</p>}
-            <p className="small muted" style={{ marginBottom: 0 }}>{T(<>For people who <b>choose</b> MCP servers. Then follow the <Link href="/mcp-server#setup">setup</Link> for your tool.</>,
-              <>Pour ceux qui <b>choisissent</b> des serveurs MCP. Suivez ensuite la <Link href="/mcp-server#setup">configuration</Link> pour votre outil.</>)}</p>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div className="card" style={{ marginTop: 24 }}>
@@ -131,13 +110,13 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
             <details><summary>Où trouver ma clé développeur ?</summary><p>Dans l&apos;e-mail envoyé juste après votre achat, depuis alerts@electraindex.com (pensez à vérifier vos spams). La clé commence par <code>ei_</code> et ne s&apos;affiche qu&apos;une fois : gardez-la secrète, comme un mot de passe.</p></details>
             <details><summary>Où saisir la clé ?</summary><p>Dans votre client MCP, avec l&apos;en-tête <code>Authorization: Bearer ei_…</code>. La marche à suivre pour Claude Code, Cursor, VS Code et les autres : <Link href="/mcp-server#setup">configuration</Link>.</p></details>
             <details><summary>J&apos;ai perdu ma clé ou utilisé tous mes appels.</summary><p>Écrivez à contact@electraindex.com depuis l&apos;adresse utilisée pour l&apos;achat. Nous pouvons vous envoyer une nouvelle clé pour les appels qu&apos;il vous reste.</p></details>
-            <details><summary>Quelle différence entre le pack développeur et Monitoring Pro ?</summary><p>Le pack développeur s&apos;adresse à ceux qui <b>choisissent</b> des serveurs MCP : il permet à votre assistant IA de lire l&apos;historique de disponibilité de n&apos;importe quel serveur. Monitoring Pro s&apos;adresse à ceux qui <b>publient</b> un serveur : nous vérifions le vôtre toutes les 30 minutes et vous écrivons quand il ne répond plus. <Link href={L("/monitor")}>Monitoring Pro</Link></p></details>
+            <details><summary>Quelle différence entre Electra Verified et Monitoring Pro ?</summary><p>Les deux surveillent votre serveur MCP hébergé. <Link href="/verified">Electra Verified</Link> est gratuit tant que notre badge est sur votre site ou README : un test toutes les 12 heures et un e-mail en cas de panne. <Link href={L("/monitor")}>Monitoring Pro</Link> teste toutes les 30 minutes, vous écrit dans l&apos;heure et ajoute un rapport privé sur 90 jours. Aucun des deux ne change votre score.</p></details>
             <details><summary>Puis-je payer pour être mieux classé ?</summary><p>Non. Nous vendons l&apos;accès aux données, leur historique et leur surveillance, ainsi que des emplacements sponsorisés clairement signalés. Nous ne vendons jamais un score, un classement ni la suppression d&apos;une information. <Link href="/sources#what-we-sell">Ce que nous vendons</Link></p></details>
           </> : <>
             <details><summary>Where do I find my developer key?</summary><p>In the email sent right after your purchase, from alerts@electraindex.com (check your spam folder). The key starts with <code>ei_</code> and is shown only once: keep it private, like a password.</p></details>
             <details><summary>Where do I enter the key?</summary><p>In your MCP client, as the header <code>Authorization: Bearer ei_…</code>. Step-by-step for Claude Code, Cursor, VS Code and others: <Link href="/mcp-server#setup">setup</Link>.</p></details>
             <details><summary>I lost my key or used all my calls.</summary><p>Write to contact@electraindex.com from the email you used to buy. We can send a new key for the calls you have left.</p></details>
-            <details><summary>What is the difference between the developer pack and Monitoring Pro?</summary><p>The developer pack is for people who <b>choose</b> MCP servers: it lets your AI assistant read the availability history of any server. Monitoring Pro is for people who <b>publish</b> a server: we check yours every 30 minutes and email you when it stops answering. <Link href="/monitor">Monitoring Pro</Link></p></details>
+            <details><summary>What is the difference between Electra Verified and Monitoring Pro?</summary><p>Both watch your hosted MCP server. <Link href="/verified">Electra Verified</Link> is free while our badge is on your site or README: a test every 12 hours and an email when it stops answering. <Link href="/monitor">Monitoring Pro</Link> tests every 30 minutes, emails you within the hour and adds a private 90-day report. Neither changes your score.</p></details>
             <details><summary>Can I pay to rank higher?</summary><p>No. We sell access to data, its history and its monitoring, and clearly labelled sponsored placements. We never sell a score, a rank or the removal of a fact. <Link href="/sources#what-we-sell">What we sell</Link></p></details>
           </>}
         </div>

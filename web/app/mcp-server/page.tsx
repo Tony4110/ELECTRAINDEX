@@ -38,7 +38,7 @@ export default function McpServerPage() {
       <div className="card" style={{ marginTop: 24 }} id="setup">
         <div className="card-head"><h2>Setup with a developer key</h2><span className="small muted">For the paid tools · replace ei_your_key with your key</span></div>
         <div className="card-body prose">
-          <p style={{ marginTop: 0 }}>Your key arrives by email after <Link href="/pricing#developer-pack">buying a developer pack</Link>. It starts with <code>ei_</code>. Send it as the header <code>Authorization: Bearer ei_your_key</code>:</p>
+          <p style={{ marginTop: 0 }}>Your key arrives by email after <Link href="#pricing">buying a developer pack</Link>. It starts with <code>ei_</code>. Send it as the header <code>Authorization: Bearer ei_your_key</code>:</p>
           <p className="strong">Claude Code (Terminal)</p>
           <pre className="code">{`claude mcp add --transport http electra-index ${URL} --header "Authorization: Bearer ei_your_key"`}</pre>
           <p className="strong">Cursor · file ~/.cursor/mcp.json</p>
