@@ -45,15 +45,16 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
               <li>{T(<>Weekly <Link href="/pulse">MCP &amp; Agent Pulse</Link></>, <>Le <Link href="/pulse">MCP &amp; Agent Pulse</Link> chaque semaine</>)}</li>
             </ul>
             <div className="program-box">
-              <p className="program-title">{T("Publisher Program · free", "Publisher Program · gratuit")}</p>
+              <p className="program-title">{T("Electra Verified · free while our badge is shown", "Electra Verified · gratuit tant que notre badge est affiché")}</p>
               <ul className="price-list" style={{ flex: "none" }}>
-                <li>{T("Alert when your MCP server stops responding", "Une alerte quand votre serveur MCP ne répond plus")}</li>
+                <li>{T("Your hosted MCP server tested every 12 hours", "Votre serveur MCP hébergé testé toutes les 12 heures")}</li>
+                <li>{T("Email when it stops answering", "Un e-mail quand il ne répond plus")}</li>
+                <li>{T("Badge with live status and 30-day availability", "Un badge avec le statut en direct et la disponibilité sur 30 jours")}</li>
                 <li>{T("Monthly report of clicks from Electra Index to your site", "Un rapport mensuel des clics d'Electra Index vers votre site")}</li>
-                <li>{T("Founding pilot: free live testing for the first 10 publishers", "Pilote fondateur : test en conditions réelles gratuit pour les 10 premiers éditeurs")}</li>
               </ul>
               <p className="small" style={{ margin: "6px 0 0" }}>{T(
-                <>Join from your tool or agent page: tick <i>&quot;I built it&quot;</i> in the <b>Follow</b> box. Not listed yet? <Link href={L("/submit")}>List your agent</Link>.</>,
-                <>Inscrivez-vous depuis la fiche de votre outil ou de votre agent : cochez <i>« J&apos;ai créé… »</i> dans le bloc <b>Suivre</b>. Pas encore listé ? <Link href={L("/submit")}>Lister votre agent</Link>.</>)}</p>
+                <>Add your badge to your site or README, then <Link href="/verified#start">get Verified</Link>. Not listed yet? <Link href={L("/submit")}>List your product</Link>.</>,
+                <>Ajoutez votre badge sur votre site ou README, puis <Link href="/verified#start">activez Verified</Link>. Pas encore listé ? <Link href={L("/submit")}>Lister votre produit</Link>.</>)}</p>
             </div>
             <div className="price-foot"><Link href="/mcp-server" className="btn">{T("Connect the MCP server", "Connecter le serveur MCP")}</Link></div>
           </div>
