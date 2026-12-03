@@ -28,13 +28,21 @@ export async function GET(req: Request) {
       c.from("v_apps").select("slug").limit(2000),
       c.from("v_tasks").select("slug"),
       c.from("v_theme_overview").select("theme_slug"),
-      c.from("v_mcp_index").select("slug").eq("indexable", true).order("last_seen_at", { ascending: false }).limit(9000),
+      Promise.resolve(null),
     ]);
+    void mcp;
+    // the database returns at most 1,000 rows per request: read the 8,000 strongest MCP pages in pages of 1,000
+    for (let off = 0; off < 9000; off += 1000) {
+      const { data, error } = await c.from("v_mcp_index").select("slug").eq("indexable", true).order("slug").range(off, off + 999);
+      if (error) break;
+      const rows = (data as { slug: string }[] | null) ?? [];
+      rows.forEach((r) => add(`/mcp/${r.slug}`));
+      if (rows.length < 1000) break;
+    }
     ((ag.data as { slug: string }[] | null) ?? []).forEach((r) => add(`/agents/${r.slug}`));
     ((ap.data as { slug: string }[] | null) ?? []).forEach((r) => add(`/apps/${r.slug}`));
     ((tk.data as { slug: string }[] | null) ?? []).forEach((r) => add(`/tasks/${r.slug}`));
     ((th.data as { theme_slug: string }[] | null) ?? []).forEach((r) => add(`/themes/${r.theme_slug}`));
-    ((mcp.data as { slug: string }[] | null) ?? []).forEach((r) => add(`/mcp/${r.slug}`));
   } else {
     ["", "/trending", "/new", "/pulse", "/payments"].forEach(add);
     const [ag, ap, mcp] = await Promise.all([
@@ -53,5 +61,6 @@ export async function GET(req: Request) {
     headers: { "Content-Type": "application/json; charset=utf-8" },
     body: JSON.stringify({ host: "electraindex.com", key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: list }),
   }).catch((e) => ({ status: 0, text: async () => String(e) }) as unknown as Response);
-  return Response.json({ scope, submitted: list.length, indexnow_status: res.status }, { headers: { "Cache-Control": "no-store" } });
+  const detail = res.status >= 400 ? (await res.text().catch(() => "")).slice(0, 300) : undefined;
+  return Response.json({ scope, submitted: list.length, indexnow_status: res.status, detail, key_file: `${SITE}/${KEY}.txt` }, { headers: { "Cache-Control": "no-store" } });
 }
