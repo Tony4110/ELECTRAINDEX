@@ -21,7 +21,9 @@ async function submit(form: FormData) {
   const row = {
     kind: s("kind") === "tool" ? "tool" : s("kind") === "app" ? "app" : "agent",
     name: s("name"), website: url(s("website")), pricing_url: url(s("pricing_url")) || null,
-    theme: s("theme") || null, description: s("description") || null, contact_email: s("contact_email"),
+    theme: s("theme") || null,
+    // who is behind it is required (listing criterion 3); kept at the top of the description for the reviewer
+    description: [s("publisher") ? `Publisher: ${s("publisher")}` : "", s("description")].filter(Boolean).join(" — ").slice(0, 600) || null, contact_email: s("contact_email"),
     offers_opt_in: form.get("offers_opt_in") === "on",
   };
   const c = db();
@@ -68,6 +70,7 @@ export async function SubmitView({ searchParams, lang = "en" }: { searchParams: 
           </label>
           <label>{t.name}<input name="name" required minLength={2} maxLength={120} placeholder={t.namePh} /></label>
           <label>{t.website}<input name="website" required maxLength={300} placeholder="https://your-agent.com" inputMode="url" /></label>
+          <label>{t.publisher}<input name="publisher" required maxLength={120} placeholder={t.publisherPh} /></label>
           <label>{t.pricing}<input name="pricing_url" maxLength={300} placeholder="https://your-agent.com/pricing" inputMode="url" /></label>
           <label>{t.theme}
             {/* the value stays the English theme name: that is what the database expects */}
