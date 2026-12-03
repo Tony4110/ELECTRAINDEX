@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { MCP_NOV_2026 as R, pct, n } from "@/lib/research";
+import { MCP_NOV_2026 as R, AGENT_ECONOMY_DEC_2026 as D, pct, n } from "@/lib/research";
 import { themeStyle } from "@/lib/theme-style";
 
 export const revalidate = 900;
@@ -78,6 +78,11 @@ export default async function Research() {
         </div>
         <aside className="rl-side">
           <span className="rl-tag">Monthly report</span>
+          <Link href={`/research/${D.slug}`} className="card rs-report rl-report">
+            <span className="small muted mono">{D.dateLabel}</span>
+            <span className="rs-report-t">{D.title}</span>
+            <span className="muted small">{n(D.new30)} new MCP servers in 30 days (+{pct(D.new30 - D.newPrev30, D.newPrev30)}); {n(D.x402Endpoints)} paid x402 endpoints, {D.x402PayablePct}% with valid payment terms at a median of ${D.x402MedianUsd} per call.</span>
+          </Link>
           <Link href={`/research/${R.slug}`} className="card rs-report rl-report">
             <span className="small muted mono">{R.dateLabel}</span>
             <span className="rs-report-t">{R.title}</span>
@@ -129,6 +134,7 @@ export default async function Research() {
       {/* ---------- 3. Reuse ---------- */}
       <div className="rl-head"><span className="rl-tag">Data &amp; reuse</span></div>
       <ul className="rs-list">
+        <li><a href={D.csv} download>Headline figures of {D.title} (CSV)</a></li>
         <li><a href={R.csv} download>Headline figures of {R.title} (CSV)</a></li>
         <li>Live data for your own agent: the <Link href="/mcp-server">Electra Index MCP server</Link>.</li>
         <li>License: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, credit &quot;Electra Index&quot; with a link.</li>

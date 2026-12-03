@@ -1,0 +1,27 @@
+metric,value,unit,definition
+snapshot_date,2026-12-03,date,Date the figures were read from the Electra Index and Electra Finance databases (UTC)
+mcp_servers_indexed,68980,servers,Published MCP servers from the Official MCP Registry indexed by Electra Index
+mcp_servers_indexed_2026_11_11,53954,servers,Same count on 11 November 2026
+new_mcp_servers_last_30_days,20903,servers,Servers first seen in the last 30 days
+new_mcp_servers_previous_30_days,15504,servers,Servers first seen in the 30 days before
+mcp_servers_with_remote_endpoint,49516,servers,Servers that declare a hosted (remote) endpoint in the registry
+remote_servers_tested_live,47827,servers,Remote servers checked at least once by the Electra live-check robot
+online_listing_tools,28329,servers,Answered an MCP initialize without credentials and listed at least one tool
+auth_required,15387,servers,Reachable but asked for a key or a sign-in (HTTP 401/403)
+not_answering,3929,servers,"Not found, not MCP, server error, timeout or unreachable at the last check"
+tools_exposed_by_online_servers,454482,tools,Sum of tools listed by online servers (first page of tools/list)
+median_tools_per_online_server,7,tools,Median number of tools listed by online servers with at least one tool
+ai_agents_listed,450,agents,AI agents listed on Electra Index
+agents_with_public_paid_price,260,agents,Agents with a monthly or yearly USD price read on their official pricing page
+agents_with_free_plan,199,agents,Agents offering a free plan
+median_agent_entry_price_usd_month,21.50,USD/month,Median of the cheapest paid monthly price (yearly plans divided by 12)
+ai_apps_listed,51,apps,Consumer AI apps listed on Electra Index
+x402_paid_endpoints,94683,endpoints,Paid HTTP endpoints in the public x402 catalogue (Bazaar, Coinbase CDP); test networks excluded
+x402_distinct_hosts,3633,hosts,Distinct host names behind those endpoints
+x402_largest_host_endpoints,46158,endpoints,Endpoints published by the single largest host
+x402_endpoints_tested,85470,endpoints,Endpoints called at least once by the Electra robot without paying
+x402_endpoints_valid_payment_terms,83462,endpoints,Answered 402 Payment Required with valid price network token and recipient at the last check
+x402_valid_payment_terms_pct,97.7,percent,Share of tested endpoints with valid payment terms at the last check
+x402_median_price_usd,0.003,USD per call,Median price when the token is USDC
+x402_endpoints_on_base,94563,endpoints,Endpoints whose main payment option is on Base
+x402_endpoints_on_solana,113,endpoints,Endpoints whose main payment option is on Solana

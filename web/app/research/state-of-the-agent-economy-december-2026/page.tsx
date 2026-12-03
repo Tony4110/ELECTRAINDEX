@@ -4,7 +4,7 @@ import { AGENT_ECONOMY_DEC_2026 as R, pct, n } from "@/lib/research";
 import { SITE } from "@/lib/site";
 
 const URL = `/research/${R.slug}`;
-const DESC = `${n(R.servers)} MCP servers indexed (+${pct(R.servers - R.serversNov, R.serversNov)} in three weeks); ${pct(R.onlineTools, R.tested)} of ${n(R.tested)} hosted servers work without a key; ${n(R.x402Endpoints)} paid x402 endpoints, ${R.x402PayablePct}% payable by AI agents at a median of $${R.x402MedianUsd} per call.`;
+const DESC = `${n(R.servers)} MCP servers indexed (+${pct(R.servers - R.serversNov, R.serversNov)} in three weeks); ${pct(R.onlineTools, R.tested)} of ${n(R.tested)} hosted servers work without a key; ${n(R.x402Endpoints)} paid x402 endpoints from ${n(R.x402Hosts)} hosts, ${R.x402PayablePct}% with valid payment terms, at a median of $${R.x402MedianUsd} per call.`;
 
 export const metadata: Metadata = {
   title: R.title,
@@ -61,7 +61,7 @@ export default function StateOfAgentEconomyDec2026() {
       <div className="rs-kpis">
         <div className="rs-kpi"><b>{n(R.servers)}</b><span>MCP servers indexed (+{pct(R.servers - R.serversNov, R.serversNov)} since 11 Nov)</span></div>
         <div className="rs-kpi"><b>{pct(R.onlineTools, R.tested)}</b><span>of {n(R.tested)} hosted servers work without a key</span></div>
-        <div className="rs-kpi"><b>{n(R.x402Endpoints)}</b><span>paid x402 endpoints in the public catalogue</span></div>
+        <div className="rs-kpi"><b>{n(R.x402Endpoints)}</b><span>paid x402 endpoints from {n(R.x402Hosts)} hosts</span></div>
         <div className="rs-kpi"><b>${R.x402MedianUsd}</b><span>median price per call, {R.x402PayablePct}% payable</span></div>
       </div>
 
@@ -70,7 +70,7 @@ export default function StateOfAgentEconomyDec2026() {
         <li><b>MCP is accelerating.</b> {n(R.new30)} new servers were published in the last 30 days, {growth} more than in the 30 days before ({n(R.newPrev30)}). The index grew from {n(R.serversNov)} servers on 11 November to {n(R.servers)} on {R.dateLabel}.</li>
         <li><b>{pct(R.onlineTools, R.tested)} of hosted servers are usable on first contact, a stable share.</b> {n(R.onlineTools)} of {n(R.tested)} hosted servers answered an anonymous MCP session and listed their tools (59.0% in November). {pct(R.auth, R.tested)} ask for a key, often by design; {pct(R.noAnswer, R.tested)} did not answer.</li>
         <li><b>{n(R.tools)} tools are available to AI assistants</b> from online servers, with a median of {R.medianTools} tools per server.</li>
-        <li><b>Agent payments are real, and cheap.</b> The public x402 catalogue lists {n(R.x402Endpoints)} paid HTTP endpoints{R.x402Hosts ? <> from {n(R.x402Hosts)} distinct hosts</> : null}. Of the {n(R.x402Tested)} we tested without paying, {R.x402PayablePct}% returned valid payment terms (price, network, token, recipient). The median price is ${R.x402MedianUsd} per call, almost entirely in USDC on Base ({pct(R.x402Base, R.x402Endpoints)}).</li>
+        <li><b>Agent payments are real, and cheap.</b> The public x402 catalogue lists {n(R.x402Endpoints)} paid HTTP endpoints{R.x402Hosts ? <> from {n(R.x402Hosts)} distinct hosts</> : null}. Of the {n(R.x402Tested)} we tested without paying, {R.x402PayablePct}% returned valid payment terms (price, network, token, recipient). The median price is ${R.x402MedianUsd} per call, almost entirely in USDC on Base ({pct(R.x402Base, R.x402Endpoints)}). <b>The catalogue is very concentrated:</b> a single host publishes {n(R.x402TopHostEndpoints)} endpoints, {pct(R.x402TopHostEndpoints, R.x402Endpoints)} of the total.</li>
         <li><b>AI agents got cheaper to start.</b> Among {n(R.agents)} AI agents, the median entry price fell to ${R.medianEntryUsd} a month (${R.medianEntryUsdNov} in November) and {pct(R.agentsFree, R.agents)} offer a free plan.</li>
       </ol>
 

@@ -58,6 +58,7 @@ export const AGENT_ECONOMY_DEC_2026 = {
   x402MedianUsd: 0.003,
   x402Base: 94563,
   x402Solana: 113,
-  x402Hosts: 0, // filled from the hosts query
+  x402Hosts: 3633,
+  x402TopHostEndpoints: 46158, // agent-data.centorprat.workers.dev
   csv: "/research/state-of-the-agent-economy-2026-12.csv",
 };
