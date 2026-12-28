@@ -301,7 +301,7 @@ export async function ToolPageV2({ params }: { params: P }) {
             {live && live.status !== "unconfirmed" ? <div><span className="muted small">Live check</span><a href="#live-check" className="small strong">{live.status === "online" ? `Online${live.tool_count ? ` · ${live.tool_count}${live.tools_more ? "+" : ""} tools` : ""}` : live.status === "auth_required" ? "Key or sign-in required" : "Not responding"}</a></div> : null}
             <div><span className="muted small">Version</span><b className="mono">{m.version ?? "—"}</b></div>
             {pkgs.length ? <div><span className="muted small">Packages</span><b className="small">{[...new Set(pkgs.map((p) => REGISTRY[p.registry ?? ""] ?? p.registry))].join(", ")}</b></div> : null}
-            <div><span className="muted small">Price</span><span className="small muted">Not in the registry</span></div>
+            <div><span className="muted small">Price</span>{m.price_note ? <span className="small">{m.pricing_url ? <a href={m.pricing_url} rel="nofollow noopener" target="_blank">{m.price_note}</a> : m.price_note} <span className="muted">· declared by the publisher</span></span> : <span className="small muted">Not in the registry</span>}</div>
             <div><span className="muted small">First seen</span><b className="mono small">{shortDate(m.first_seen_at)}</b></div>
             <div><span className="muted small">Last checked</span><b className="mono small">{timeAgo(m.last_seen_at)}</b></div>
           </div>
