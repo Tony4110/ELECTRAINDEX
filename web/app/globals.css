@@ -1125,3 +1125,8 @@ tr:hover td { background: rgba(255,255,255,.6); }
 .price-foot .btn { align-self: flex-start; min-height: 52px; padding: 0 24px; font-size: 16px; border-radius: 12px; display: inline-flex; align-items: center; }
 @media (min-width: 900px) { .pricing-grid .price-foot { min-height: 210px; } }
 .price-for { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* AI Gateways: one bar per live test (last 48 h) */
+.gw-bars { display: flex; gap: 2px; align-items: flex-end; height: 34px; margin-top: 16px; }
+.gw-bars i { flex: 1 1 0; min-width: 2px; height: 100%; border-radius: 2px; background: var(--pos); opacity: .85; }
+.gw-bars i.ko { background: var(--neg); }

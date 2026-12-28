@@ -10,7 +10,7 @@ import { SITE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 const KEY = "ef60c0e09094dedb95f1652220b59228";
-const CORE = ["", "/mcp", "/payments", "/agents", "/apps", "/trending", "/research", "/research/state-of-the-agent-economy-december-2026",
+const CORE = ["", "/mcp", "/payments", "/gateways", "/agents", "/apps", "/trending", "/research", "/research/state-of-the-agent-economy-december-2026",
   "/research/state-of-mcp-november-2026", "/mcp-reliability-index", "/tasks", "/themes", "/compare", "/pricing", "/verified", "/sources", "/new", "/pulse"];
 
 export async function GET(req: Request) {
@@ -44,7 +44,7 @@ export async function GET(req: Request) {
     ((tk.data as { slug: string }[] | null) ?? []).forEach((r) => add(`/tasks/${r.slug}`));
     ((th.data as { theme_slug: string }[] | null) ?? []).forEach((r) => add(`/themes/${r.theme_slug}`));
   } else {
-    ["", "/trending", "/new", "/pulse", "/payments"].forEach(add);
+    ["", "/trending", "/new", "/pulse", "/payments", "/gateways"].forEach(add);
     const [ag, ap, mcp] = await Promise.all([
       c.from("v_agent_cards").select("slug,last_verified_at").gte("last_verified_at", since).limit(500),
       c.from("v_apps").select("slug,last_verified_at").gte("last_verified_at", since).limit(500),

@@ -63,6 +63,13 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
         fromCaps((t) => c.from(t).select("capability_slug").gte("tools", MIN_TOOLS_FOR_INDEX)),
         c.from("v_apps").select("slug,theme,last_verified_at").limit(1000),
       ]);
+      // AI Gateways: list page, one page per gateway, and the model price pages listed on 2+ gateways
+      const [gw, gm] = await Promise.all([
+        c.from("v_gateways").select("slug"),
+        c.from("v_gateway_models").select("model_key").gte("gateways", 2).limit(1000),
+      ]);
+      const gwRows = gw.error ? [] : ((gw.data as { slug: string }[] | null) ?? []);
+      const gmRows = gm.error ? [] : ((gm.data as { model_key: string }[] | null) ?? []);
       const appRows = apps.error ? [] : ((apps.data as { slug: string; theme: string | null; last_verified_at: string | null }[] | null) ?? []);
       const appThemes = Array.from(new Set(appRows.map((a) => a.theme).filter(Boolean)));
       const comparePaths = Array.from(new Set((comparos ?? []).flatMap((g) => g.pairs).map((p) => pairSlug(p.a, p.b))));
@@ -76,6 +83,9 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
         ...(appRows.length ? [{ url: `${SITE}/apps`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 }] : []),
         ...appThemes.map((t) => ({ url: `${SITE}/apps/themes/${t}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.7 })),
         ...appRows.map((a) => ({ url: `${SITE}/apps/${a.slug}`, lastModified: a.last_verified_at ? new Date(a.last_verified_at) : now, changeFrequency: "weekly" as const, priority: 0.6 })),
+        ...(gwRows.length ? [{ url: `${SITE}/gateways`, lastModified: now, changeFrequency: "daily" as const, priority: 0.8 }] : []),
+        ...gwRows.map((g) => ({ url: `${SITE}/gateways/${g.slug}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.7 })),
+        ...gmRows.map((m) => ({ url: `${SITE}/gateways/models/${m.model_key}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.6 })),
         ...(PUBLIC_LANGS.includes("fr") ? await frUrls(c, now) : []),
         ...(best.error ? [] : [{ url: `${SITE}/mcp/best`, lastModified: now, changeFrequency: "daily" as const, priority: 0.8 }]),
         ...((best.data as { capability_slug: string }[] | null) ?? []).map((b) => ({ url: `${SITE}/mcp/best/${b.capability_slug}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.9 })),

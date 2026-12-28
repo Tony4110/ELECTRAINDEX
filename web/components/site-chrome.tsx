@@ -35,6 +35,7 @@ export function SiteHeader() {
           {([
             ["/mcp", t.tools, "⬡", "#F28C28", "", base.startsWith("/mcp")],
             ["/payments", t.payments, "◎", "#0E9F6E", "", base.startsWith("/payments")],
+            ["/gateways", t.gateways, "⇶", "#2F6BFF", "nav-opt2", base.startsWith("/gateways")],
             [lang === "en" ? "/agents" : lhref(lang, "/"), t.agents, "◆", "#1F3FD1", "", lang === "en" ? base.startsWith("/agents") : base === "/"],
             [lhref(lang, "/apps"), t.apps, "✦", "#7C4DFF", "", base.startsWith("/apps")],
             ["/research", t.research, "◉", "#0EA5E9", "", base.startsWith("/research")],
