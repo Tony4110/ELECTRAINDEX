@@ -203,7 +203,7 @@ language plpgsql security definer set search_path = public, net, vault as $$
 declare r record; m jsonb; v_key text; rid bigint; n int := 0; v_done int;
 begin
   select count(*) into v_done from notify_log
-   where kind = 'outreach_new_mcp' and created_at > now() - interval '1 day' and skipped is null;
+   where kind = 'outreach_new_mcp' and created_at > now() - interval '20 hours' and skipped is null;
   if v_done >= p_cap then return 0; end if;
   begin
     select decrypted_secret into v_key from vault.decrypted_secrets where name = 'resend_api_key' limit 1;
