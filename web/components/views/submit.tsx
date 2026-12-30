@@ -11,14 +11,14 @@ const LS = {
 };
 // Paid express review retired on 30 Dec 2026: every request is read by our robot and answered within 24 hours, free.
 const VB = {
-  en: { title: "Once listed: free with our badge, Electra Verified", intro: "Show our trust badge on your own website and your product becomes Electra Verified, free, as long as the badge stays there:",
+  en: { title: "Get more from your listing: Electra Verified, free", intro: "Display our badge on your own website and receive extra verification and insights, for as long as it stays there:",
         items: [["AI agents and AI apps: ", "the Electra Verified mark on your page and badge, plus a free monthly competitive report (your price against your theme, new competitors, their price changes, visitors we sent you)."],
                 ["Hosted MCP servers: ", "live tests every 12 hours, an email when your server stops answering, and its 30-day availability on your badge."]],
-        rule: "Verified adds checks and data, never points: rankings are the same for everyone.", more: "How Electra Verified works" },
-  fr: { title: "Une fois listé : gratuit avec notre badge, Electra Verified", intro: "Affichez notre badge de confiance sur votre propre site et votre produit devient Electra Verified, gratuitement, tant que le badge y reste :",
+        rule: "No fees. No ranking advantage. No paid positions. Every product is ranked on the same public criteria, with or without the badge.", more: "How Electra Verified works" },
+  fr: { title: "Tirez davantage de votre fiche : Electra Verified, gratuit", intro: "Affichez notre badge sur votre propre site et bénéficiez de vérifications et d'informations supplémentaires, tant qu'il y reste :",
         items: [["Agents et apps IA : ", "la marque Electra Verified sur votre page et votre badge, et un rapport mensuel gratuit de positionnement (votre prix face à votre thème, nouveaux concurrents, leurs changements de prix, visiteurs envoyés)."],
                 ["Serveurs MCP hébergés : ", "tests en direct toutes les 12 heures, un e-mail quand votre serveur ne répond plus, et sa disponibilité sur 30 jours sur votre badge."]],
-        rule: "Verified ajoute des vérifications et des données, jamais de points : le classement est le même pour tous.", more: "Comment fonctionne Electra Verified" },
+        rule: "Aucun frais. Aucun avantage au classement. Aucune position payante. Tous les produits sont classés selon les mêmes critères publics, avec ou sans badge.", more: "Comment fonctionne Electra Verified" },
 };
 const EXPRESS_URL = "";
 const XT = {

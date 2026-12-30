@@ -37,7 +37,7 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
             <p className="price-name">{T("Free", "Gratuit")}</p>
             <p className="price-amount">{T("$0", "0 $")}</p>
             <ul className="price-list">
-              <li>{T("The full index: over 300 AI agents, 40,000 MCP servers, verified prices", "L'index complet : plus de 300 agents IA, 40 000 serveurs MCP, des prix vérifiés")}</li>
+              <li>{T("The full index: over 450 AI agents, 95,000 MCP servers, AI apps and AI gateways, verified prices", "L'index complet : plus de 450 agents IA, 95 000 serveurs MCP, des apps et des AI gateways, des prix vérifiés")}</li>
               <li>{T("Alerts by email when a tool or agent changes", "Des alertes par e-mail quand un outil ou un agent change")}</li>
               <li>{T(<>The <Link href="/mcp-server">Electra Index MCP server</Link>: search, server facts, use-case rankings, agent prices</>,
                 <>Le <Link href="/mcp-server">serveur MCP d&apos;Electra Index</Link> : recherche, informations sur les serveurs, classements par usage, prix des agents</>)}</li>
@@ -46,10 +46,10 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
             <div className="program-box">
               <p className="program-title">{T("Electra Verified · free while our badge is shown", "Electra Verified · gratuit tant que notre badge est affiché")}</p>
               <ul className="price-list" style={{ flex: "none" }}>
-                <li>{T("Your hosted MCP server tested every 12 hours", "Votre serveur MCP hébergé testé toutes les 12 heures")}</li>
-                <li>{T("Email when it stops answering", "Un e-mail quand il ne répond plus")}</li>
-                <li>{T("Badge with live status and 30-day availability", "Un badge avec le statut en direct et la disponibilité sur 30 jours")}</li>
-                <li>{T("Monthly report of clicks from Electra Index to your site", "Un rapport mensuel des clics d'Electra Index vers votre site")}</li>
+                <li>{T("AI agents and apps: the Verified mark, re-checked every month, and a free monthly market report", "Agents et apps IA : la marque Verified, revérifiée chaque mois, et un rapport de marché mensuel gratuit")}</li>
+                <li>{T("Hosted MCP servers: tested every 12 hours, an email when they stop answering", "Serveurs MCP hébergés : testés toutes les 12 heures, un e-mail en cas de panne")}</li>
+                <li>{T("Badge with live status and 30-day availability (MCP)", "Badge avec statut en direct et disponibilité sur 30 jours (MCP)")}</li>
+                <li>{T("No fees, no ranking advantage, no paid positions", "Aucun frais, aucun avantage au classement, aucune position payante")}</li>
               </ul>
               <p className="small" style={{ margin: "6px 0 0" }}>{T(
                 <>Add your badge to your site or README, then <Link href="/verified#start">get Verified</Link>. Not listed yet? <Link href={L("/submit")}>List your product</Link>.</>,
@@ -92,8 +92,8 @@ export function PricingView({ lang = "en" }: { lang?: Lang }) {
         <div className="card-body" style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap", justifyContent: "space-between" }}>
           <div>
             <b>{T("Not listed yet?", "Pas encore listé ?")}</b>{" "}
-            <span className="muted">{T("Standard review: free, within 30 to 60 days. Express review: $19.99, within 48 hours. The same criteria for everyone, and the badge and Electra Verified come with every listing.",
-              "Examen standard : gratuit, sous 30 à 60 jours. Examen express : 19,99 $, sous 48 heures. Les mêmes critères pour tous, et le badge et Electra Verified viennent avec chaque listing.")}</span>
+            <span className="muted">{T("Review: free, answer by email within 24 hours. The same criteria for everyone, and the badge and Electra Verified come with every listing.",
+              "Examen : gratuit, réponse par e-mail sous 24 heures. Les mêmes critères pour tous, et le badge et Electra Verified viennent avec chaque listing.")}</span>
           </div>
           <Link href={L("/submit")} className="btn dark">{T("List your product", "Lister votre produit")}</Link>
         </div>
