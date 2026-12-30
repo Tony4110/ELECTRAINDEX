@@ -5,6 +5,10 @@ import { SetupNotice } from "@/components/ui";
 import { dict, isLang, lhref, themeName, type Lang } from "@/lib/i18n";
 
 export type SubmitSP = Promise<{ ok?: string; error?: string; code?: string }>;
+const LS = {
+  en: { h: "Before you submit: our 4 checks, shown on your website", items: ["Live product, usable or buyable today", "Publisher: company or person, with its country", "Public prices, or a clear free plan", "Privacy policy linked"], never: "Never listed: watermark or logo removers, uncensored models, names copied from another brand's model.", more: "Listing standard" },
+  fr: { h: "Avant de soumettre : nos 4 critères, visibles sur votre site", items: ["Produit en ligne, utilisable ou achetable aujourd'hui", "Éditeur : société ou personne, avec son pays", "Prix publics, ou une offre gratuite claire", "Politique de confidentialité en lien"], never: "Jamais listés : retrait de filigranes ou de logos, modèles « uncensored », noms copiés d'un modèle d'une autre marque.", more: "Notre standard" },
+};
 const EXPRESS_URL = process.env.NEXT_PUBLIC_STRIPE_EXPRESS_URL ?? "";
 const XT = {
   en: { title: "How fast should we review it?", std: "Standard review", stdPrice: "Free", stdNote: "within 30 to 60 days", exp: "Express review", expPrice: "$19.99", expNote: "within 48 hours", rule: "Same criteria for everyone. Express buys a faster review, never a listing or a better rank: if your product cannot be listed, you are refunded in full.", okExp: "Payment received: we will review your request within 48 hours and email you the result." },
@@ -60,6 +64,12 @@ export async function SubmitView({ searchParams, lang = "en" }: { searchParams: 
       <div className="eyebrow">{t.eyebrow}</div>
       <h1>{t.h1}</h1>
       <p className="lede">{t.lede}</p>
+      {(() => { const L = lang === "fr" ? LS.fr : LS.en; return (
+        <div className="card" style={{ maxWidth: 860, margin: "12px 0", padding: "10px 14px" }}>
+          <p className="small" style={{ margin: 0 }}><b>{L.h}</b></p>
+          <p className="small" style={{ margin: "4px 0" }}>{L.items.map((x, i) => <span key={i}>✓ {x}{i < L.items.length - 1 ? " · " : ""}</span>)}</p>
+          <p className="small muted" style={{ margin: 0 }}>{L.never} <a href="/listing-standard">{L.more}</a></p>
+        </div>); })()}
       <p className="small muted" style={{ maxWidth: 860 }}>{t.mcpNote1} <a href="https://registry.modelcontextprotocol.io" rel="noopener">{t.mcpNote2}</a>{t.mcpNote3}</p>
       {sp.error ? <p className="form-error" role="alert">{sp.error === "setup" ? t.errSetup : t.errInvalid}{sp.code ? <span className="small" style={{ display: "block", marginTop: 4, opacity: .8 }}>Technical detail: {sp.code.slice(0, 160)}</span> : null}</p> : null}
       <form action={submit} className="form card">
