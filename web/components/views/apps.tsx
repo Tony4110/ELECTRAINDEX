@@ -1,3 +1,4 @@
+import { TrustChecks } from "@/components/trust-checks";
 import { VerifiedMark } from "@/components/verified-mark";
 import { X402Section } from "@/components/x402";
 import Link from "next/link";
@@ -138,6 +139,7 @@ export async function AppPageView({ slug, lang = "en" }: { slug: string; lang?: 
         </div>
       </section>
       <X402Section urls={[a.website, a.pricing_url]} name={a.name} />
+      <TrustChecks type="app" slug={a.slug} lang={lang} />
 
       <section className="grid cols-3" style={{ marginTop: 20 }}>
         <div className="card span-2 table-wrap">

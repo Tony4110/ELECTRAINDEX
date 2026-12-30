@@ -1,3 +1,4 @@
+import { TrustChecks } from "@/components/trust-checks";
 import { VerifiedMark } from "@/components/verified-mark";
 import { X402Section } from "@/components/x402";
 import { getFollowers } from "@/lib/follows";
@@ -157,6 +158,7 @@ export async function AgentView({ a, lang = "en", text }: { a: AgentCard; lang?:
       <StatusBadges verifiedAt={a.last_verified_at} sourceChecked={!!a.pricing_verified}
         changedAt={history.find((h) => /price|plan/.test(h.event_type))?.detected_at} changedLabel={t.priceChange} lang={lang} />
       <p className="lede" style={{ marginTop: 16 }}>{desc ?? t.noDesc}</p>
+      <TrustChecks type="agent" slug={a.slug} lang={lang} />
       <div className="chips" style={{ marginTop: 16 }}>
         {a.website ? <Out type="agent" slug={a.slug} to="website" from={self} className="btn primary" sponsored={affiliate}>{t.visit}</Out> : null}
         {a.pricing_url ? <Out type="agent" slug={a.slug} to="pricing" from={self} className="btn">{t.officialPricing}</Out> : null}

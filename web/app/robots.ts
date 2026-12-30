@@ -13,7 +13,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
       // API routes (badges, JSON, MCP endpoint) and React data requests (?_rsc=) are not pages: they used most of Google's crawl budget
-      disallow: ["/api/", "/*?_rsc=", "/search", "/submit?", "/go/", "/monitor/r/", "/monitor?", "/spotlight/r/", "/spotlight?", "/review"],
+      disallow: ["/api/", "/*?_rsc=", "/search", "/submit?", "/go/", "/monitor/r/", "/monitor?", "/spotlight/r/", "/spotlight?", "/review", "/claim/confirm", "/claim/manage"],
     }],
     // no "host" line: Google ignores it and flags it as a warning in Search Console
     sitemap: `${SITE}/sitemap.xml`,
