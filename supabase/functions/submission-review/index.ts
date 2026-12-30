@@ -164,7 +164,7 @@ function factsTool(q: Queue) {
 async function extractFacts(apiKey: string, q: Queue, item: Item, site: { text: string; live: boolean; pages: string[] }): Promise<Record<string, unknown>> {
   const prompt = [
     "You review a listing request for Electra Index, a trust index of AI agents, AI apps, MCP servers and AI gateways.",
-    "Read ONLY the website pages below and record the facts with the record_facts tool. Report what the pages show, not what the request form claims.",
+    "Read ONLY the website pages below and record the facts by calling the record_facts tool exactly once (always call it, even when pages are empty). Report what the pages show, not what the request form claims.",
     "If a page is missing or unreadable, say so through null values and a lower confidence. Never invent a company, a country or a price.",
     "",
     `REQUEST FORM (claims, not evidence): name=${item.name}; type=${item.kind}; website=${item.website}; pricing=${item.pricing_url ?? "-"}; theme=${item.theme ?? "-"}; description=${(item.description ?? "").slice(0, 600)}`,
@@ -176,7 +176,7 @@ async function extractFacts(apiKey: string, q: Queue, item: Item, site: { text: 
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "x-api-key": apiKey, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-    body: JSON.stringify({ model: MODEL, max_tokens: 2000, tools: [factsTool(q)], tool_choice: { type: "tool", name: "record_facts" },
+    body: JSON.stringify({ model: MODEL, max_tokens: 2000, tools: [factsTool(q)], tool_choice: { type: "auto" },   // forced tool choice is not supported by this model: the prompt asks for the tool
                            messages: [{ role: "user", content: prompt }] }),
     signal: AbortSignal.timeout(90_000),
   });
