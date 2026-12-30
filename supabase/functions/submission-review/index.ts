@@ -153,7 +153,7 @@ function factsTool(q: Queue) {
         gambling_or_trading: flag("gambling, betting, or trading or investment signals"),
         dehumanising_concern: flag("replaces human relationships or judgement in a way that may harm people, or targets vulnerable people"),
       }, required: ["watermark_or_logo_removal", "safety_limits_removed", "named_after_other_company_model", "deceptive_or_impersonation", "adult_sexual", "companion_or_relationship", "gambling_or_trading", "dehumanising_concern"] },
-      other_concern: { type: ["string", "null"], description: "any other serious trust concern, else null" },
+      other_concern: { type: ["string", "null"], description: "ONLY a serious safety or ethics concern about what the product does (harm to people, privacy abuse, illegal use). NOT missing information, NOT a mismatch between the form and the website, NOT prices or publisher details: those are reported in the other fields. Else null." },
       refuse_reason: { type: ["string", "null"], description: "if a flag is true: completes the sentence 'we do not list ...' in plain English, e.g. 'tools that remove logos or watermarks'" },
       confidence: { type: "string", enum: ["high", "medium", "low"], description: "low if the pages were empty, blocked or unreadable" },
       summary_fr: { type: "string", description: "2 sentences in French for the reviewer: what it is, what is present and what is missing" },
