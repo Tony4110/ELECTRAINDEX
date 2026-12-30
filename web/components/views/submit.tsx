@@ -9,7 +9,8 @@ const LS = {
   en: { h: "Before you submit: our 4 checks, shown on your website", items: ["Live product, usable or buyable today", "Publisher: company or person, with its country", "Public prices, or a clear free plan", "Privacy policy linked"], never: "Never listed: watermark or logo removers, uncensored models, names copied from another brand's model.", more: "Listing standard" },
   fr: { h: "Avant de soumettre : nos 4 critères, visibles sur votre site", items: ["Produit en ligne, utilisable ou achetable aujourd'hui", "Éditeur : société ou personne, avec son pays", "Prix publics, ou une offre gratuite claire", "Politique de confidentialité en lien"], never: "Jamais listés : retrait de filigranes ou de logos, modèles « uncensored », noms copiés d'un modèle d'une autre marque.", more: "Notre standard" },
 };
-const EXPRESS_URL = process.env.NEXT_PUBLIC_STRIPE_EXPRESS_URL ?? "";
+// Paid express review retired on 30 Dec 2026: every request is read by our robot and answered within 24 hours, free.
+const EXPRESS_URL = "";
 const XT = {
   en: { title: "How fast should we review it?", std: "Standard review", stdPrice: "Free", stdNote: "within 30 to 60 days", exp: "Express review", expPrice: "$19.99", expNote: "within 48 hours", rule: "Same criteria for everyone. Express buys a faster review, never a listing or a better rank: if your product cannot be listed, you are refunded in full.", okExp: "Payment received: we will review your request within 48 hours and email you the result." },
   fr: { title: "En combien de temps voulez-vous être examiné ?", std: "Examen standard", stdPrice: "Gratuit", stdNote: "sous 30 à 60 jours", exp: "Examen express", expPrice: "19,99 $", expNote: "sous 48 heures", rule: "Les mêmes critères pour tous. L'express achète un examen plus rapide, jamais une inscription ni un meilleur rang : si votre produit ne peut pas être listé, vous êtes intégralement remboursé.", okExp: "Paiement reçu : nous examinons votre demande sous 48 heures et vous envoyons le résultat par e-mail." },
@@ -88,6 +89,7 @@ export async function SubmitView({ searchParams, lang = "en" }: { searchParams: 
           </label>
           <label>{t.email}<input name="contact_email" type="email" required maxLength={200} placeholder="you@company.com" /><span className="small muted">{t.emailNote} <a href="/privacy">{t.privacy}</a></span></label>
           <label className="full">{t.desc}<textarea name="description" maxLength={600} rows={3} placeholder={t.descPh} /></label>
+          <p className="full small" style={{ margin: 0 }}><b>{lang === "fr" ? "Gratuit · réponse par e-mail sous 24 heures." : "Free · answer by email within 24 hours."}</b> <span className="muted">{lang === "fr" ? "Les mêmes critères pour tous, personne ne peut payer pour les contourner." : "Same criteria for everyone, no one can pay to skip them."}</span></p>
           {EXPRESS_URL ? (() => { const x = lang === "fr" ? XT.fr : XT.en; return (
             <fieldset className="full review-choice">
               <legend className="program-title">{x.title}</legend>

@@ -3,10 +3,10 @@ import { useActionState } from "react";
 import { requestVerified, type VerifiedState } from "@/app/actions/verified";
 
 const MSG: Record<string, string> = {
-  already: "This server is already Electra Verified, or its request is being checked.",
-  not_found: "We could not find this server. Use its Electra Index page (electraindex.com/mcp/…) or its endpoint URL.",
-  not_hosted: "This server has no hosted endpoint we can test, so it cannot be Verified.",
-  not_owner_page: "The badge page must be on your own domain (your website or your endpoint's domain) or your server's GitHub repository.",
+  already: "This product is already Electra Verified, or its request is being checked.",
+  not_found: "We could not find this product on Electra Index. Use its page (electraindex.com/agents/…, /apps/… or /mcp/…) or its website. Not listed yet? Submit it first: electraindex.com/submit",
+  not_hosted: "This MCP server runs locally, so we cannot test it live: Electra Verified for local servers is coming.",
+  not_owner_page: "The badge page must be on your own website (same domain as your product) or, for an MCP server, its GitHub repository.",
   invalid_email: "Please enter a valid email address.",
   invalid_url: "Please enter the full address of the page that shows the badge (https://…).",
   rate_limited: "Too many requests right now. Please try again tomorrow.",
@@ -21,11 +21,11 @@ export function VerifiedForm({ server = "" }: { server?: string }) {
   return (
     <form action={action} className="follow-form">
       <label className="hp" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
-      <label className="small" htmlFor="v-server">Your MCP server</label>
-      <input id="v-server" name="server" defaultValue={server} required maxLength={300} placeholder="https://electraindex.com/mcp/your-server or https://mcp.example.com/mcp" />
+      <label className="small" htmlFor="v-server">Your product on Electra Index</label>
+      <input id="v-server" name="server" defaultValue={server} required maxLength={300} placeholder="https://electraindex.com/agents/your-agent, /apps/your-app or /mcp/your-server" />
       <label className="small" htmlFor="v-page" style={{ marginTop: 10, display: "block" }}>The page that shows the badge</label>
-      <input id="v-page" name="page" type="url" required maxLength={500} placeholder="https://example.com or https://github.com/you/your-server" />
-      <label className="small" htmlFor="v-email" style={{ marginTop: 10, display: "block" }}>Your email (for outage alerts)</label>
+      <input id="v-page" name="page" type="url" required maxLength={500} placeholder="https://your-product.com (the page with the badge)" />
+      <label className="small" htmlFor="v-email" style={{ marginTop: 10, display: "block" }}>Your email (to confirm, and for alerts)</label>
       <div className="follow-row">
         <input id="v-email" name="email" type="email" required maxLength={200} placeholder="you@company.com" autoComplete="email" />
         <button type="submit" className="btn primary" disabled={pending}>{pending ? "Sending…" : "Get Verified →"}</button>

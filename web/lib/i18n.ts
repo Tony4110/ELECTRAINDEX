@@ -134,7 +134,7 @@ const en = {
     button: "Submit for listing →",
     next: "What happens next: we check that the website and pricing page are public, our robots extract the facts, and the agent is listed with a \"Declared\" trust level until verified.",
     okH1: "Thank you. We received it.",
-    okLede: "We check every submission against the index, then read your website and pricing page. Once the facts are sourced, your agent appears in New listings and in its theme ranking. We use your email about this listing, and for the Publisher Program only if you joined it.",
+    okLede: "Our robot reads your website and pricing page against our listing standard, and you get our answer by email within 24 hours. Once listed, your product appears on its page and in its theme, with your trust badge ready. We use your email about this listing, and for the Publisher Program only if you joined it.",
     okNew: "See new listings →", okBack: "Back to the ranking",
   },
 };
@@ -190,7 +190,7 @@ const fr: Dict = {
     button: "Envoyer pour référencement →",
     next: "Et ensuite : nous vérifions que le site et la page des tarifs sont publics, nos robots extraient les faits, et l'agent est listé avec le niveau de confiance « Déclaré » jusqu'à vérification.",
     okH1: "Merci, nous l'avons bien reçu.",
-    okLede: "Nous comparons chaque demande à l'index, puis lisons votre site et votre page des tarifs. Une fois les faits sourcés, votre agent apparaît dans les nouveautés et dans le classement de son thème. Nous utilisons votre e-mail pour ce référencement, et pour le Publisher Program seulement si vous l'avez rejoint.",
+    okLede: "Notre robot lit votre site et votre page des tarifs selon notre standard de listing, et vous recevez notre réponse par e-mail sous 24 heures. Une fois listé, votre produit apparaît sur sa page et dans son thème, avec votre badge de confiance prêt. Nous utilisons votre e-mail pour ce référencement, et pour le Publisher Program seulement si vous l'avez rejoint.",
     okNew: "Voir les nouveautés →", okBack: "Retour au classement",
   },
 };

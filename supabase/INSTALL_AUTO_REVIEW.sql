@@ -62,7 +62,6 @@ language sql immutable as $$
     when 'mcp_registry' then 'is an MCP server. Our MCP pages are built from the Official MCP Registry (registry.modelcontextprotocol.io), with live checks, and your server is not published there yet. Publish your server.json in the registry: your page then appears on Electra Index within a day, with no need to submit again.'
     when 'refuse' then 'cannot be listed. Electra Index is a trust brand: we do not list ' || coalesce(nullif(p_facts->>'refuse_reason', ''), 'products that go against our listing standard') || '.'
     else 'was reviewed.' end
-  || E'\n\nOur listing standard: https://electraindex.com/listing-standard'
 $$;
 
 -- 4. apply one review: the robot sends the facts, the rules decide

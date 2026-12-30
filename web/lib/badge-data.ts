@@ -11,6 +11,7 @@ export async function agentBadge(slug: string) {
     else if (a.quality_score != null && a.quality_score >= 50) {   // a low score stays on the page, not on the badge
       value = `listed · Agent Score ${Math.round(a.quality_score)}`; line = `Agent Score ${Math.round(a.quality_score)}/100`;
     }
+    if (a && (await c.rpc("verified_is_active", { p_type: "agent", p_slug: slug })).data === true) { value = value.replace(/^listed/, "verified"); color = "#16753A"; line = "Electra Verified · " + line; }
   }
   return { value, color, line };
 }
@@ -22,6 +23,7 @@ export async function appBadge(slug: string) {
   if (c && /^[a-z0-9-]{1,200}$/.test(slug)) {
     const { data, error } = await c.from("v_apps").select("slug").eq("slug", slug).maybeSingle();
     if (!error && !data) { value = "not listed"; color = "#8A8F8C"; line = "Not listed"; }
+    else if (data && (await c.rpc("verified_is_active", { p_type: "app", p_slug: slug })).data === true) { value = "verified"; color = "#16753A"; line = "Electra Verified"; }
   }
   return { value, color, line };
 }

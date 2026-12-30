@@ -1,3 +1,4 @@
+import { VerifiedMark } from "@/components/verified-mark";
 import { X402Section } from "@/components/x402";
 import { getFollowers } from "@/lib/follows";
 import Link from "next/link";
@@ -149,6 +150,7 @@ export async function AgentView({ a, lang = "en", text }: { a: AgentCard; lang?:
         <span style={{ width: 64, height: 64, borderRadius: 14, background: "var(--ink)", color: "#fff", fontSize: 28, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center" }}>{a.name.charAt(0).toUpperCase()}</span>
         <div>
           <h1 style={{ margin: 0 }}>{a.name}</h1>
+          <VerifiedMark type="agent" slug={a.slug} lang={lang} />
           <div className="small muted">{a.company ? <>{t.by} <span className="ink strong">{a.company}</span> · </> : null}{(a.themes ?? []).map((n, i) => themeName(lang, a.theme_slugs?.[i] ?? "", n)).join(" · ")}</div>
         </div>
       </div>

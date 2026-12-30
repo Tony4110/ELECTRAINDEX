@@ -8,6 +8,7 @@
 //      linked from the home page (plain text only, a few pages, 15 s each)
 //   3. asks Claude to extract the FACTS (never a decision), in a fixed format
 //   4. sends the facts to auto_review_apply(), where our fixed rules decide (list / polite email / wait for Tony)
+// With ?mode=recheck: re-reads the website of Electra Verified agents and apps once a month (verified_recheck_apply).
 // It never writes tables directly.
 
 const MODEL = "claude-sonnet-5-5";
@@ -190,10 +191,29 @@ async function extractFacts(apiKey: string, q: Queue, item: Item, site: { text: 
 }
 
 // ---------------------------------------------------------------- main
-Deno.serve(async () => {
+type Recheck = { sub_id: string; name: string; kind: string; website: string; pricing_url: string | null };
+
+// ?mode=recheck — monthly re-check of the 4 criteria for Electra Verified agents and apps
+async function recheck(env: Env, apiKey: string): Promise<Response> {
+  const list = (await rpc(env, "verified_recheck_queue", { p_limit: 3 })) as Recheck[];
+  const q: Queue = { items: [], app_themes: ["coaching", "wellbeing", "learning", "creativity", "accessibility", "entertainment", "design"], agent_themes: ["n/a"], capabilities: ["n/a"] };
+  const done: unknown[] = [];
+  for (const x of list ?? []) {
+    const item: Item = { id: x.sub_id, name: x.name, kind: x.kind, website: x.website, pricing_url: x.pricing_url, theme: null, description: "Monthly re-check of a listed product" };
+    try {
+      const site = await readSite(item);
+      const facts = await extractFacts(apiKey, q, item, site);
+      done.push({ name: x.name, result: await rpc(env, "verified_recheck_apply", { p_sub: x.sub_id, p_facts: facts }) });
+    } catch (e) { done.push({ name: x.name, error: e instanceof Error ? e.message : String(e) }); }
+  }
+  return Response.json({ mode: "recheck", checked: done.length, done });
+}
+
+Deno.serve(async (req) => {
   const env: Env = { url: Deno.env.get("SUPABASE_URL") ?? "", key: serviceKey((k) => Deno.env.get(k)) };
   const apiKey = Deno.env.get("ANTHROPIC_API_KEY") ?? "";
   if (!apiKey) return Response.json({ error: "ANTHROPIC_API_KEY secret missing" }, { status: 500 });
+  if (new URL(req.url).searchParams.get("mode") === "recheck") return await recheck(env, apiKey);
   const q = (await rpc(env, "auto_review_queue", { p_limit: 5 })) as Queue;
   const done: unknown[] = [];
   for (const item of q.items ?? []) {

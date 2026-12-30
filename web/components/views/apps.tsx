@@ -1,3 +1,4 @@
+import { VerifiedMark } from "@/components/verified-mark";
 import { X402Section } from "@/components/x402";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -128,6 +129,7 @@ export async function AppPageView({ slug, lang = "en" }: { slug: string; lang?: 
       <section className="tk-hero" style={appVars(a.theme)}>
         <div className="eyebrow">{T.app}{t ? ` · ${t.name}` : ""}</div>
         <div className="ap-head" style={{ marginTop: 6 }}><Logo name={a.name} website={a.website} size={52} /><h1 style={{ margin: 0 }}>{a.name}</h1></div>
+        <VerifiedMark type="app" slug={a.slug} lang={lang} />
         {desc ? <p className="lede tk-lede" style={{ marginTop: 10 }}>{desc}</p> : null}
         <div className="chips" id="share" style={{ marginTop: 12 }}>
           {a.website ? <Out type="app" slug={a.slug} to="website" from={from} className="btn primary">{T.site}</Out> : null}
