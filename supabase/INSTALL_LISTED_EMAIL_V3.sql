@@ -60,7 +60,7 @@ begin
     'Preview and one-click copy: ' || v_page || '#share' || chr(10);
   if v_prof in ('agent', 'app') then
     t := t || chr(10) || 'FREE WITH THE BADGE: ELECTRA VERIFIED' || chr(10) ||
-      'Once the badge is on your website, ' || e.name || ' can become Electra Verified: your page and your badge show the mark, and we re-check your website every month so it always means verified and re-verified. ' ||
+      'Once the badge is on your website, ' || e.name || ' can become Electra Verified: your page and your badge show the mark, and every month you get a free competitive report (your price against your theme, new competitors, their price changes, visitors we sent you). ' ||
       'Activate it in 1 minute: https://electraindex.com/verified?server=' || e.slug || chr(10);
   end if;
   if v_prof = 'mcp_hosted' then
@@ -92,7 +92,7 @@ begin
       case when e.type = 'mcp_server' then '<p style="margin:10px 0 4px;font-size:13px;color:#4a5550">For your GitHub README:</p><pre style="margin:0;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #c7d0f5;font:12px/1.45 monospace;white-space:pre-wrap;word-break:break-all">' || html_esc(v_md) || '</pre>' else '' end ||
       case when v_prof in ('agent', 'app') then
         '<p style="margin:16px 0 4px;padding-top:14px;border-top:1px solid #c7d0f5;font-weight:700;color:#16753A">Free with the badge: Electra Verified</p>' ||
-        '<p style="margin:0 0 10px">Once the badge is on your website, your page and your badge show <b>Electra Verified</b>. We re-check your website every month, so the mark always means verified and re-verified.</p>' ||
+        '<p style="margin:0 0 10px">Once the badge is on your website, your page and your badge show <b>Electra Verified</b>, and on the 1st of each month you get a <b>free competitive report</b>: your price against your theme, new competitors, their price changes, and the visitors we sent you.</p>' ||
         '<a href="https://electraindex.com/verified?server=' || e.slug || '#start" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#16753A;color:#fff;font-weight:700;text-decoration:none">Activate Electra Verified, free →</a>'
       else '' end ||
       case when v_prof = 'mcp_hosted' then

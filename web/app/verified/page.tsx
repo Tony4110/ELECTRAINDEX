@@ -25,6 +25,7 @@ export default async function VerifiedPage({ searchParams }: { searchParams: Pro
             <tbody>
               <tr><td>Price</td><td colSpan={2}><b>Free, while our badge is shown on your website</b></td></tr>
               <tr><td>The mark</td><td colSpan={2}>&quot;Electra Verified&quot; on your Electra Index page and on your badge</td></tr>
+              <tr><td>Monthly report</td><td><b>Free competitive report</b> on the 1st: your price against your theme, new competitors, their price changes, visitors we sent you</td><td>Live status and 30-day availability on your badge</td></tr>
               <tr><td>Re-verification</td><td>Every month we re-read your website: publisher, country, prices, privacy policy</td><td>Live tests every 12 hours, a failure confirmed 30 minutes later</td></tr>
               <tr><td>Emails</td><td>A warning, and 14 days to fix, if something we check disappears</td><td>An email when the server stops answering and when it is back</td></tr>
               <tr><td>Score and ranking</td><td colSpan={2}>Identical for everyone. Verified adds checks, never points. <Link href="/sources">How we measure</Link></td></tr>

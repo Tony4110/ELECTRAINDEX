@@ -39,6 +39,7 @@ create or replace function verified_benefits(p_entity uuid) returns text languag
       '- the badge shows its 30-day availability next to its live status.'
     else
       '- your page and your badge show "Electra Verified";' || chr(10) ||
+      '- on the 1st of each month, a free competitive report: your price against your theme, new competitors, their price changes, visitors we sent you;' || chr(10) ||
       '- once a month we re-read your website (publisher, country, prices, privacy policy), so the mark always means verified and re-verified;' || chr(10) ||
       '- if something we check disappears, we tell you first and give you 14 days to fix it.'
     end
