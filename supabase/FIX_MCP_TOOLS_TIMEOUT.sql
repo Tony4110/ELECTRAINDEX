@@ -23,7 +23,7 @@ begin
      and (v_from is null or l.entity_id > v_from)
    order by l.entity_id limit p_servers;
   get diagnostics v_count = row_count;
-  select max(entity_id) into v_last from _mcp_slice;
+  select entity_id into v_last from _mcp_slice order by entity_id desc limit 1;   -- max() does not exist for uuid
 
   insert into mcp_tools(entity_id, name, description)
   select distinct on (l.entity_id, left(t->>'name', 200))
