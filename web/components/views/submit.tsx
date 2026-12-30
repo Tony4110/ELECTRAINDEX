@@ -10,6 +10,16 @@ const LS = {
   fr: { h: "Avant de soumettre : nos 4 critères, visibles sur votre site", items: ["Produit en ligne, utilisable ou achetable aujourd'hui", "Éditeur : société ou personne, avec son pays", "Prix publics, ou une offre gratuite claire", "Politique de confidentialité en lien"], never: "Jamais listés : retrait de filigranes ou de logos, modèles « uncensored », noms copiés d'un modèle d'une autre marque.", more: "Notre standard" },
 };
 // Paid express review retired on 30 Dec 2026: every request is read by our robot and answered within 24 hours, free.
+const VB = {
+  en: { title: "Once listed: free with our badge, Electra Verified", intro: "Show our trust badge on your own website and your product becomes Electra Verified, free, as long as the badge stays there:",
+        items: [["AI agents and AI apps: ", "the Electra Verified mark on your page and badge, plus a free monthly competitive report (your price against your theme, new competitors, their price changes, visitors we sent you)."],
+                ["Hosted MCP servers: ", "live tests every 12 hours, an email when your server stops answering, and its 30-day availability on your badge."]],
+        rule: "Verified adds checks and data, never points: rankings are the same for everyone.", more: "How Electra Verified works" },
+  fr: { title: "Une fois listé : gratuit avec notre badge, Electra Verified", intro: "Affichez notre badge de confiance sur votre propre site et votre produit devient Electra Verified, gratuitement, tant que le badge y reste :",
+        items: [["Agents et apps IA : ", "la marque Electra Verified sur votre page et votre badge, et un rapport mensuel gratuit de positionnement (votre prix face à votre thème, nouveaux concurrents, leurs changements de prix, visiteurs envoyés)."],
+                ["Serveurs MCP hébergés : ", "tests en direct toutes les 12 heures, un e-mail quand votre serveur ne répond plus, et sa disponibilité sur 30 jours sur votre badge."]],
+        rule: "Verified ajoute des vérifications et des données, jamais de points : le classement est le même pour tous.", more: "Comment fonctionne Electra Verified" },
+};
 const EXPRESS_URL = "";
 const XT = {
   en: { title: "How fast should we review it?", std: "Standard review", stdPrice: "Free", stdNote: "within 30 to 60 days", exp: "Express review", expPrice: "$19.99", expNote: "within 48 hours", rule: "Same criteria for everyone. Express buys a faster review, never a listing or a better rank: if your product cannot be listed, you are refunded in full.", okExp: "Payment received: we will review your request within 48 hours and email you the result." },
@@ -101,8 +111,12 @@ export async function SubmitView({ searchParams, lang = "en" }: { searchParams: 
             </fieldset>
           ); })() : null}
           <div className="full program-box">
-            <p className="program-title">{t.programTitle}</p>
-            <ul className="program-list">{t.benefits.map(([b, rest]) => <li key={b}><b>{b}</b>{rest}</li>)}</ul>
+            {(() => { const V = lang === "fr" ? VB.fr : VB.en; return (<>
+              <p className="program-title">{V.title}</p>
+              <p className="small" style={{ margin: "0 0 8px" }}>{V.intro}</p>
+              <ul className="program-list">{V.items.map(([b, rest]) => <li key={b}><b>{b}</b>{rest}</li>)}</ul>
+              <p className="small muted" style={{ margin: "0 0 10px" }}>{V.rule} <a href="/verified">{V.more}</a></p>
+            </>); })()}
             <label className="check-line strong-check"><input type="checkbox" name="offers_opt_in" /> {t.optIn}</label>
             <p className="small muted" style={{ margin: "4px 0 0" }}>{t.optional}</p>
           </div>
