@@ -29,7 +29,9 @@ export default function ListingStandard() {
         <li>Services built on AI models with their safety limits removed (&quot;uncensored&quot; or &quot;abliterated&quot; models).</li>
         <li>Products named after another company&apos;s model or brand, which mislead buyers about who makes them.</li>
         <li>Deceptive tools: fake reviews or documents, deepfakes or voice clones of real people, spam.</li>
+        <li>Biometric identification: tools that use a person&apos;s face or voice to find out who they are, or to find their profiles across websites and databases. Identity checks where the person takes part themselves are fine.</li>
       </ul>
+      <p className="small muted">We may also refuse a biometric identification tool when what it does puts people&apos;s privacy at disproportionate risk. This applies to every product, without exception.</p>
 
       <h2>How a request is reviewed</h2>
       <p>A robot reads the official website of each request and records what it shows: publisher, country, prices, privacy policy. Clear cases are answered the same day, by email. Anything sensitive is reviewed by a person. If one point is missing, the email says which one: fix it on your website and <Link href="/submit">submit again</Link>, there is no limit.</p>
