@@ -8,6 +8,7 @@
 --      - all criteria met, AI app or AI agent, no warning sign   -> listed automatically (publisher email leaves)
 --      - publisher, country, prices or privacy policy missing    -> polite email asking for the missing point
 --      - not launched, not an AI product, MCP server not in the registry -> polite email
+--      - biometric identification (1:N face or voice search, "who is this person") -> waits for Tony, refusal proposed
 --      - any warning sign (watermark or logo removal, uncensored model, product named after another company model,
 --        deceptive, adult, companion, gambling, ethics doubt), AI gateway, or unsure facts -> waits for Tony
 --  * Every evening (19:50 UTC) Tony receives one email: what was done that day, and the requests that wait for him,
@@ -85,6 +86,13 @@ begin
 
   if v_dup is not null then
     v_decision := 'duplicate'; v_reason := 'already listed under the same website';
+  -- biometric identification (1:N): a face or voice search that answers "who is this person". Sent to a human rather
+  -- than refused outright, so that a false positive never emails a rejection to a legitimate verification product.
+  elsif coalesce((fl->>'biometric_identification')::boolean, false)
+        and f->>'biometric_function' = 'one_to_many'
+        and coalesce(f->>'confidence', 'low') = 'high' then
+    v_decision := 'human'; v_proposal := 'refuse';
+    v_reason := 'biometric identification (1:N): ' || coalesce(f->>'biometric_evidence', 'see facts');
   elsif v_flag is not null then
     v_decision := 'human'; v_proposal := 'refuse'; v_reason := 'warning signs: ' || v_flag;
   elsif v_kind = 'gateway' then
@@ -159,7 +167,11 @@ begin
     v_res := ingest_agents(jsonb_build_array(v_payload || jsonb_build_object(
                'theme', f->'agent_themes'->>0, 'themes', f->'agent_themes', 'capabilities', coalesce(f->'capabilities', '[]'::jsonb),
                'api', f->'api', 'mcp', f->'mcp', 'aliases', jsonb_build_array(jsonb_build_object('type', 'domain', 'value', coalesce(nullif(f->>'website', ''), s.website))))));
-    if jsonb_array_length(coalesce(v_res->'errors', '[]'::jsonb)) > 0 then raise exception '%', v_res->'errors'->0->>'error'; end if;
+    -- ingest_agents returns errors as a COUNT, with the messages in error_samples: counting it as an array raised
+    -- "cannot get array length of a scalar" on every agent listing, which blocked them all silently.
+    if coalesce((v_res->>'errors')::int, 0) > 0 then
+      raise exception '%', coalesce(v_res->'error_samples'->0->>'error', 'ingest_agents reported an error');
+    end if;
     select e.id, e.slug into v_eid, v_slug from entities e
      where e.type = 'agent' and e.is_published and host_of(coalesce(e.website, e.attributes->'website.url'->>'value')) = host_of(coalesce(nullif(f->>'website', ''), s.website))
      order by e.first_seen_at desc limit 1;
